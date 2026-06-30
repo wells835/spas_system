@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Dashboard</title>
+
+<link rel="stylesheet" href="employee.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <a href="#" class="logo" onclick="event.preventDefault(); loadPage('employee_dashboard_home.html', 'Employee Dashboard'); activateDashboard();">
+
+            <img src="images/uasin.png" alt="SPAS Logo">
+
+            <h3>SPAS</h3>
+
+        </a>
+
+        <ul>
+
+            <li class="active">
+                <a href="#" onclick="event.preventDefault(); loadPage('employee_dashboard_home.html', 'Employee Dashboard');">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('profile.html', 'My Profile');">
+                    <i class="fas fa-user"></i>
+                    My Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('workplan.html', 'Work Plans');">
+                    <i class="fas fa-clipboard-list"></i>
+                    Work Plans
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('kpis.html', 'KPIs');">
+                    <i class="fas fa-bullseye"></i>
+                    KPIs
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('self_appraisal.html', 'Self Appraisal');">
+                    <i class="fas fa-file-alt"></i>
+                    Self Appraisal
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('quarterly_review.html', 'Quarterly Reviews');">
+                    <i class="fas fa-chart-line"></i>
+                    Quarterly Reviews
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('midyear_review.html', 'Mid-Year Review');">
+                    <i class="fas fa-chart-bar"></i>
+                    Mid-Year Review
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('annual_review.html', 'Annual Review');">
+                    <i class="fas fa-award"></i>
+                    Annual Review
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('notifications.html', 'Notifications');">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="event.preventDefault(); loadPage('reports.html', 'Reports');">
+                    <i class="fas fa-file-pdf"></i>
+                    Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="../login.html">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h2 id="pageTitle">Employee Dashboard</h2>
+
+            <div class="user">
+                Welcome, Employee
+            </div>
+
+        </div>
+
+        <div class="content-frame-wrap">
+            <iframe id="contentFrame" src="employee_dashboard_home.html" title="Employee Dashboard Content"></iframe>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const frame = document.getElementById('contentFrame');
+    const pageTitle = document.getElementById('pageTitle');
+
+    function loadPage(page, title) {
+        pageTitle.textContent = title || 'Employee Dashboard';
+        frame.src = page;
+    }
+
+    function activateDashboard() {
+        document.querySelectorAll('.sidebar li').forEach(item => item.classList.remove('active'));
+        document.querySelector('.sidebar li').classList.add('active');
+    }
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.addEventListener('click', function () {
+            document.querySelectorAll('.sidebar li').forEach(item => item.classList.remove('active'));
+            this.parentElement.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>

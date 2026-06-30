@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supervisor Dashboard</title>
+<link rel="stylesheet" href="supervisor.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar">
+        <a href="supervisor_dashboard.html" class="logo">
+            <img src="images/uasin.png" alt="SPAS Logo">
+            <h3>SPAS</h3>
+        </a>
+
+        <ul>
+            <li class="active"><a href="#" onclick="event.preventDefault(); loadPage('supervisor_dashboard_home.html', 'Supervisor Dashboard');"><i class="fas fa-home"></i>Dashboard</a></li>
+            <li><a href="#" onclick="event.preventDefault(); loadPage('team_members.html', 'Team Members');"><i class="fas fa-users"></i>Team Members</a></li>
+            <li><a href="#" onclick="event.preventDefault(); loadPage('workplan_approval.html', 'Work Plan Approvals');"><i class="fas fa-check-circle"></i>Work Plan Approvals</a></li>
+            <li><a href="#" onclick="event.preventDefault(); loadPage('kpi_assignment.html', 'KPI Assignment');"><i class="fas fa-bullseye"></i>KPI Assignment</a></li>
+            <li><a href="#" onclick="event.preventDefault(); loadPage('quarterly_review.html', 'Quarterly Reviews');"><i class="fas fa-chart-line"></i>Quarterly Reviews</a></li>
+            <li><a href="#" onclick="event.preventDefault(); loadPage('annual_review.html', 'Annual Reviews');"><i class="fas fa-award"></i>Annual Reviews</a></li>
+            <li><a href="#" onclick="event.preventDefault(); loadPage('reports.html', 'Reports');"><i class="fas fa-file-pdf"></i>Reports</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <h2>Supervisor Dashboard</h2>
+            <div class="user">Welcome Supervisor</div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Team Members</h3>
+                <p>15</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Pending Work Plans</h3>
+                <p>4</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Quarterly Reviews</h3>
+                <p>10</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-award"></i>
+                <h3>Annual Reviews</h3>
+                <p>5</p>
+            </div>
+        </div>
+
+        <div class="content-frame-wrap">
+            <iframe id="contentFrame" src="supervisor_dashboard_home.html" title="Supervisor Content"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    const frame = document.getElementById('contentFrame');
+    const pageTitle = document.querySelector('.topbar h2');
+
+    function loadPage(page, title) {
+        pageTitle.textContent = title || 'Supervisor Dashboard';
+        frame.src = page;
+    }
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.addEventListener('click', function () {
+            document.querySelectorAll('.sidebar li').forEach(item => item.classList.remove('active'));
+            if (this.parentElement.tagName === 'LI') {
+                this.parentElement.classList.add('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
